@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create elements</title>
+</head>
+<body>
+ <ul id="lista"></ul> 
+ <script>
+    fetch('madrid.json')
+    .then(response => response.json())
+    .then(equipo => {
+        for (jugador of equipo.plantilla){
+        elementoLista = document.createElement("li");
+        elementoLista.innerHTML = jugador;
+        elementoLista.setAttribute("style","color:red");
+        document.getElementById("lista").appendChild(elementoLista)
+    }
+    });
+    
+ </script>
+</body>
+</html>
